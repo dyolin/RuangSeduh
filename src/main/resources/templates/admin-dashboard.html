@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Seduh Admin</title>
+    <!-- Bootstrap 5.3.6 CSS -->
+    <link href="/css/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/AdminDashboardStyle.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<div class="main-container">
+    <!-- Ruang Seduh Logo -->
+    <img src="/img/ruangSeduh_logo.png" alt="Ruang Seduh Logo" class="logo w-25" style="margin-bottom: 200px">
+
+    <!-- Action Buttons -->
+    <div class="d-flex flex-row align-content-center">
+        <a th:href="@{/product/showAllProduct}" class="btn btn-primary action-btn btn-products">
+            <i class="bi bi-cup-hot"></i> See All Products
+        </a>
+
+        <a th:href="@{/orderList}" class="btn btn-primary action-btn btn-orders">
+            <i class="bi bi-receipt"></i> See All Orders
+        </a>
+
+        <a th:href="@{/user/showAllUsers}" class="btn btn-primary action-btn btn-users">
+            <i class="bi bi-people"></i> See All Users
+        </a>
+
+        <a th:href="@{/logout}" class="btn btn-danger action-btn text-light">
+            <i class="bi bi-box-arrow-right"></i>Log Out
+        </a>
+    </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<script src="/js/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

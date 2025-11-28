@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ruang Seduh - Update User</title>
+
+    <!-- Bootstrap -->
+    <link href="/css/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/LoginPageStyle.css" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+</head>
+<body class="bg-light">
+<div class="container">
+    <div class="login-container">
+        <div class="card shadow-lg">
+            <div class="card-header text-white text-center py-3">
+                <img src="/img/ruangSeduh_logo.png" class="w-75">
+            </div>
+
+            <div class="card-body p-4">
+                <!-- Error Message -->
+                <div th:if="${error}" class="alert alert-danger alert-dismissible fade show">
+                    <i class="bi bi-exclamation-triangle-fill" th:text="${error}"> </i>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+
+                <!-- Login Form -->
+                <form th:action="@{/user/update}" th:object="${user}" method="post">
+                    <input type="hidden" th:field="*{id}"/>
+
+                    <div class="form-floating mb-3 position-relative">
+                        <i class="bi bi-person-fill text-primary"></i>
+                        <input type="text" th:field="*{username}" class="form-control" style="padding-left: 38px" placeholder="Username" required>
+                        <label>Username</label>
+                    </div>
+
+
+                    <div class="form-floating position-relative">
+                        <i class="bi bi-lock-fill text-primary"></i>
+                        <input type="password" th:field="*{password}" class="form-control" style="padding-left: 38px" placeholder="Password">
+                        <label>Password</label>
+                    </div>
+                    <p class="text-danger mb-3" style="font-size: 12px">*Leave empty to keep the old password</p>
+
+                    <div class="mb-3">
+                        <select class="form-select" th:field="*{role}">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-outline-success w-25 py-2 mb-3">Update</button>
+                        <a th:href="@{/user/showAllUsers}" class="btn btn-outline-primary w-25 py-2 mb-3">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS Bundle with Popper -->
+<script src="/js/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

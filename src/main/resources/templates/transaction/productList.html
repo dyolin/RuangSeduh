@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Seduh - Products</title>
+
+    <!--Google Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Lobster&display=swap" rel="stylesheet">
+
+    <link href="/css/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/ProductListStyle.css" rel="stylesheet" type="text/css">
+</head>
+<body class="bg-light">
+<!--Navigation Bar-->
+<nav class="navbar bg-light position-fixed top-0 start-0 z-3 w-100">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/userDashboard}">
+            <img src="/img/ruangSeduh_logo.png" alt="Ruang Seduh" width="130" height="50">
+        </a>
+
+        <ul class="nav nav-underline">
+            <li class="nav-item">
+                <a class="nav-link fw-bold" th:href="@{/product/display}"
+                   th:classappend="${activePage == 'product'} ? 'active' : ''">Product</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link fw-bold" th:href="@{/displayCart}"
+                   th:classappend="${activePage == 'cart'} ? 'active' : ''">My Cart</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link fw-bold" th:href="@{/orderHistory}"
+                   th:classappend="${activePage == 'order'} ? 'active' : ''">My Order</a>
+            </li>
+
+            <!-- If user is not logged in -->
+            <li class="nav-item" th:if="${username == null}">
+                <a class="nav-link fw-bold" th:href="@{/login}">Login</a>
+            </li>
+
+            <!-- If user is logged in -->
+            <li class="nav-item dropdown" th:if="${username != null}">
+                <a class="nav-link dropdown-toggle fw-bold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Hi, <span th:text="${username}">User</span>!
+                </a>
+                <ul class="dropdown-menu bg-danger p-0" aria-labelledby="userDropdown">
+                    <li>
+                        <a th:href="@{/logout}" class="dropdown-item text-white bg-danger d-flex align-items-center gap-2">
+                            <i class="bi bi-box-arrow-right"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container py-4" style="margin-top: 100px">
+    <!-- Goods Grid -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col" th:each="product : ${products}">
+            <div class="card h-100 goods-catalogue shadow-sm">
+                <img th:src="@{/product/image/{id}(id=${product.id})}" class="card-img-top p-3" style="height: 250px;" th:alt="${product.productName}">
+                <div class="card-body">
+                    <h5 class="card-title" th:text="${product.productName}">Product Name</h5>
+                    <p class="card-text text-muted" th:text="${product.productDescription}">Description of the product</p>
+                    $<span th:text="${product.productPrice}" class="card-text text-muted">5.00</span>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <form th:action="@{/addToCart}" method="post">
+                        <input type="hidden" name="productId" th:value="${product.id}" />
+                        <button type="submit" class="btn btn-outline-primary w-100">Add To Cart</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

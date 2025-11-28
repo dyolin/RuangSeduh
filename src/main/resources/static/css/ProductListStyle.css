@@ -1,0 +1,30 @@
+.dancing-script {
+    font-family: "Dancing Script", serif;
+    font-optical-sizing: auto;
+    font-weight: 700;
+    font-style: normal;
+    color: #5b621f;
+}
+
+.lobster-regular {
+    font-family: "Lobster", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #5b621f;
+}
+
+.goods-catalogue {
+    transition: transform 0.3s;
+}
+
+.goods-catalogue:hover {
+    transform: translateY(-5px);
+}
+
+.nav-link{
+    color: #5b621f;
+}
+
+.nav-link .active{
+    color: #5b621f;
+}

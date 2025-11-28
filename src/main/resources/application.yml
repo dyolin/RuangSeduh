@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: RuangSeduh
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/ruangseduh
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: tom
+    password: 1234
+
+  thymeleaf:
+    encoding: UTF-8
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false
+
+server:
+  port: 8080
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+  mapper-locations: classpath:mapper/*.xml
+
+

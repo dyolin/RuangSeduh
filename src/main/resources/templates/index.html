@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>RuangSeduh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Lobster&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/LandingPageStyle.css">
+</head>
+<body>
+<!--Navigation Bar-->
+<nav class="navbar bg-transparent position-fixed top-0 start-0 z-3 w-100">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/userDashboard}">
+            <img src="/img/ruangSeduh_logo.png" alt="Ruang Seduh" width="130" height="50">
+        </a>
+
+        <ul class="nav nav-underline">
+            <li class="nav-item">
+                <a class="nav-link fw-bold" th:href="@{/product/display}"
+                   th:classappend="${activePage == 'product'} ? 'active' : ''">Product</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link fw-bold" th:href="@{/displayCart}"
+                   th:classappend="${activePage == 'cart'} ? 'active' : ''">My Cart</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link fw-bold" th:href="@{/orderHistory}"
+                   th:classappend="${activePage == 'order'} ? 'active' : ''">My Order</a>
+            </li>
+
+            <!-- If user is not logged in -->
+            <li class="nav-item" th:if="${username == null}">
+                <a class="nav-link fw-bold" th:href="@{/login}">Login</a>
+            </li>
+
+            <!-- If user is logged in -->
+            <li class="nav-item dropdown" th:if="${username != null}">
+                <a class="nav-link dropdown-toggle fw-bold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Hi, <span th:text="${username}">User</span>!
+                </a>
+                <ul class="dropdown-menu bg-danger p-0" aria-labelledby="userDropdown">
+                    <li>
+                        <a th:href="@{/logout}" class="dropdown-item text-white bg-danger d-flex align-items-center gap-2">
+                            <i class="bi bi-box-arrow-right"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<article>
+    <section>
+        <div id="carouselExampleFade" class="carousel slide carousel-fade">
+            <!--Ruang Seduh Description-->
+            <div class="position-absolute top-50 translate-middle-y z-2 text-black" style="left: 200px">
+                <h1 class="dancing-script display-4 fw-bold">Ruang Seduh</h1>
+                <p class="lead lobster-regular text-black">A cozy place to enjoy crafted coffee<br>and warm conversations.</p>
+                <a th:href="@{/product/display}">
+                    <button type="button" class="btn btn-outline-dark lobster-regular">Order Now</button>
+                </a>
+            </div>
+
+            <!-- Carousel Picture-->
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="/img/shop-image.jpg" class="d-block w-100 object-fit-contain" alt="Shop Image">
+                </div>
+                <div class="carousel-item">
+                    <img src="/img/coffee-carousel-1.webp" class="d-block w-100 object-fit-contain" alt="Coffee Image">
+                </div>
+                <div class="carousel-item">
+                    <img src="/img/coffee-carousel-2.jpg" class="d-block w-100" alt="...">
+                </div>
+            </div>
+
+            <!--Carousel Button-->
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <section>
+        <h1 class="lobster-regular text-center mt-xxl-5 fs-1">Our Top Product</h1>
+
+        <!--Product Card-->
+        <div class="container my-5">
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <!-- Product 1 -->
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="/img/coffee-carousel-1.webp" class="card-img-top" alt="Coffee 1">
+                        <div class="card-body">
+                            <h5 class="card-title">Espresso</h5>
+                            <p class="card-text">Rich and bold flavor in every sip.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="/img/coffee-carousel-2.jpg" class="card-img-top" alt="Coffee 2">
+                        <div class="card-body">
+                            <h5 class="card-title">Latte</h5>
+                            <p class="card-text">Smooth blend of espresso and milk.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="/img/coffee-carousel-1.webp" class="card-img-top" alt="Coffee 3">
+                        <div class="card-body">
+                            <h5 class="card-title">Cappuccino</h5>
+                            <p class="card-text">Classic frothy delight with a creamy texture.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Order Now Button-->
+        <div class="d-flex justify-content-center">
+            <a th:href="@{/product/display}">
+                <button type="button" class="btn btn-outline-dark fs-4 lobster-regular">Order Now</button>
+            </a>
+        </div>
+
+    </section>
+
+    <!--Advertisement-->
+    <section>
+        <img src="/img/advertisement.jpg!w700wp" class="rounded mx-auto d-block mt-5 w-100" alt="advertisement banner">
+    </section>
+</article>
+
+<script type="text/javascript" src="/js/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

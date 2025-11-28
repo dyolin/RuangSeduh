@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.ruangseduh.mapper.ProductMapper">
+    <insert id="addNewProduct">
+        INSERT INTO product(product_name, product_quantity, product_price, product_type, product_description, product_image)
+        values(#{productName}, #{productQuantity}, #{productPrice}, #{productType}, #{productDescription}, #{productImage})
+    </insert>
+
+    <resultMap id="productResultMap" type="com.example.ruangseduh.model.product.Product">
+        <id property="id" column="id"/>
+        <result property="productName" column="product_name"/>
+        <result property="productQuantity" column="product_quantity"/>
+        <result property="productPrice" column="product_price"/>
+        <result property="productType" column="product_type"/>
+        <result property="productDescription" column="product_description"/>
+        <result property="productImage" column="product_image" jdbcType="BLOB"/>
+
+        <discriminator javaType="string" column="product_type">
+            <case value="Americano" resultType="com.example.ruangseduh.model.product.Americano"/>
+            <case value="Cappuccino" resultType="com.example.ruangseduh.model.product.Latte"/>
+            <case value="Cold Brew" resultType="com.example.ruangseduh.model.product.ColdBrew"/>
+            <case value="Espresso" resultType="com.example.ruangseduh.model.product.Espresso"/>
+            <case value="Latte" resultType="com.example.ruangseduh.model.product.Latte"/>
+            <case value="Macchiato" resultType="com.example.ruangseduh.model.product.Macchiato"/>
+            <case value="Mocha" resultType="com.example.ruangseduh.model.product.Mocha"/>
+            <case value="Specialty" resultType="com.example.ruangseduh.model.product.Specialty"/>
+        </discriminator>
+    </resultMap>
+
+    <select id="getAllProducts" resultMap="productResultMap">
+        SELECT * FROM product;
+    </select>
+
+    <delete id="deleteProductById" parameterType="int">
+        DELETE FROM product WHERE id = #{id}
+    </delete>
+
+    <select id="getProductById" parameterType="int" resultMap="productResultMap">
+        SELECT * FROM product WHERE id = #{id}
+    </select>
+
+    <update id="updateProduct" parameterType="com.example.ruangseduh.model.product.Product">
+        UPDATE product
+        SET product_name = #{productName},
+        product_quantity = #{productQuantity},
+        product_price = #{productPrice},
+        product_type = #{productType},
+        product_description = #{productDescription},
+        product_image = #{productImage}
+        WHERE id = #{id}
+    </update>
+</mapper>

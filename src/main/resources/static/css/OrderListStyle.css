@@ -1,0 +1,37 @@
+.order-card {
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+.order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.order-card.Processing {
+    border-left-color: #ffcc00;
+}
+
+.order-card.Preparing {
+    border-left-color: #198754;
+}
+
+.order-card.Cancelled {
+    border-left-color: #dc3545;
+}
+
+.order-card.Completed {
+    border-left-color: #808080;
+}
+
+.badge {
+    font-size: 0.85rem;
+    padding: 0.5em 0.75em;
+}
+
+.nav-link{
+    color: #5b621f;
+}
+
+.nav-link .active{
+    color: #5b621f;
+}
